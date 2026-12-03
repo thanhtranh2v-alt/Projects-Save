@@ -41,6 +41,7 @@ void menu();
 
 // ==== 4. Nhóm A: điều kiện đơn
 
+
 bool laDoAmHopLe(int doAm) {
     return CAN_DUOI <= doAm && doAm <= CAN_TREN;
 }
