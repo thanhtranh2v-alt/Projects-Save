@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="luyentapC++/luyentapC++.vcxproj" Id="d7ca155d-1cd8-4303-8f17-a7ecbac5e74d" />
+</Solution>
