@@ -1,3 +1,56 @@
+/*
+Cho thông tin quản lý như sau:
+Một công ty bán Máy tính có tên là “Công ty trách nhiệm hữu hạn AB”, chuyên kinh doanh máy tính với từng máy tính có thông tin: 
+- Mã máy (số nguyên); Tên máy (chuỗi ký tự); Cấu hình (.). 
+- Thông tin Cấu hình từng máy tính có: Bo mạch chủ (chuỗi ký tự); 
+- CPU (chuỗi ký tự); Bộ nhớ (chuỗi ký tự); Lưu trữ (chuỗi ký tự).
+- Công ty có quy định Chi phí cố định của một cái Máy tính là CPCD (số nguyên), 
+- và thực hiện việc: Tạo ra Mã Máy tính (.); Tạo ra Giá mua (.) (sẽ tùy thuộc vào loại Máy tính). 
+- Công ty có chia Máy tính ra làm 3 loại: Máy tính văn phòng; Máy tính giải trí; Máy chủ.
+
+- Máy tính văn phòng là Máy tính và có thêm: Công suất nguồn (số nguyên). 
+- Máy tính giải trí là Máy tính văn phòng có thêm: Đồ họa (chuỗi ký tự).
+- Máy chủ là Máy tính có thêm: Linh kiện chuyên dụng (chuỗi ký tự).
+
+Tất cả các thông tin của 1 Máy tính là phải có, nếu không có thì đối với dữ liệu kiểu số thì sẽ mang giá trị 0, 
+đối với dữ liệu kiểu chữ thì có chữ “Chưa biết”. Công ty lưu trữ danh sách riêng cho 3 loại máy tính này. 
+
+------------------ Yêu cầu: 
+Câu 1.	Thiết kế chi tiết các class phù hợp (có thuộc tính và phương thức, bao gồm phương thức khởi tạo) 
+với ngôn ngữ C# và với yêu cầu phải thể hiện được 4 đặc trưng của hướng đối tượng OOP.
+
+- Các ràng buộc của thuộc tính và biểu thức có tham số của các phương thức thì tùy ý lựa chọn cho hợp lý.
+
+Câu 2.	Viết chương trình hiển thị thông báo ra màn hình yêu cầu lựa chọn 
+- (1: Nhập máy tính văn phòng; 2: Máy tính giải trí; 3: Máy chủ). 
+- Người dùng chọn nhập tiếp loại Máy tính, sau đó nhập  thông số Máy tính tương ứng (phải nhập đầy đủ thông tin) và khi lưu thì lưu trên bộ nhớ và trong tập tin. 
+- Tập tin lưu này có cấu trúc là dòng đầu tiên là các thuộc tính và dòng thứ 2 trở đi là thông tin cụ thể của một Máy tính tương ứng. 
+- Khi người dùng nhập xong thì hỏi nếu đồng ý thì nhập tiếp hoặc không đồng ý thì kết thúc quá trình nhập.
+
+Câu 3.	Viết chương trình hiển thị thông báo ra màn hình yêu cầu nhập 1 thông số của 1 Khách hàng (phải nhập đầy đủ thông tin):
+- Mã khách hàng; Tên Khách hàng; Số điện thoại. 
+- Việc lưu trữ thông tin trên cả bộ nhớ và trong tập tin. 
+- Tập tin lưu này có cấu trúc là dòng đầu tiên là các thuộc tính và dòng thứ 2 trở đi là thông tin cụ thể của một Khách hàng. 
+- Khi người dùng nhập xong thì hỏi nếu đồng ý thì nhập tiếp hoặc không đồng ý thì kết thúc quá trình nhập.
+
+Câu 4.	Viết chương trình yêu cầu nhập vào một Đơn bán máy tính gồm có: 
+- Mã Máy tính; Mã Khách hàng; Ngày mua (Ngày tháng năm); Số lượng. 
+- Khi người dùng nhập xong thì hỏi nếu đồng ý thì nhập tiếp hoặc không đồng ý thì kết thúc quá trình nhập.
+- Lưu thông tin các Đơn mua máy tính trong bộ nhớ và trong tập tin. 
+- Tập tin lưu này có cấu trúc là dòng đầu tiên là các thuộc tính và dòng thứ 2 trở đi là thông tin cụ thể của một Đơn bán máy tính.
+
+Câu 5.	Viết chương trình để tìm kiếm thông tin của Máy tính như sau: 
+- Hiển thị thông báo ra màn hình yêu cầu nhập vào mã Máy tính cần tìm; 
+- Thực hiện tìm kiếm trong thông tin đã lưu trữ; 
+- Hiển thị thông báo là có Máy tính này không, nếu không có thì dừng và thoát chương trình, 
+- nếu có thì hiển thị tình trạng hiện thời của nó đầy đủ được mua do Khách hàng nào và với thông tin khác.
+
+Câu 6.	Viết chương trình lọc kết quả tìm kiếm của câu 5, 
+yêu cầu nhập vào ngày bắt đầu và ngày kết thúc và thực hiện hiển thị đầy đủ các thông tin liên quan và lưu kết quả lại vào trong một tập tin.
+
+Câu 7.	Viết chương trình để thống kê doanh số theo từng khách hàng có mua Máy tính (theo từng loại).
+*/
+
 #include <algorithm>
 #include <cstdint>
 #include <cstdlib>
