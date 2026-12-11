@@ -399,13 +399,12 @@ void nhap(const string& nhan, string& kq, int loai = 1) {
     } while (!hopLe);
 }
 
-void nhapThongTinChung(int& ma, string& ten, CauHinh& ch, int& cpcd) {
+void nhapThongTinChung(string& ten, CauHinh& ch, int& cpcd) {
     string bmc;
     string cpu;
     string bn;
     string lt;
 
-    nhap("Nhap ma may: ", ma);
     nhap("Nhap ten may: ", ten);
     nhap("Nhap bo mach chu: ", bmc);
     nhap("Nhap CPU: ", cpu);
@@ -459,6 +458,28 @@ bool maMayDaTonTai(int ma) {
     return false;
 }
 
+int taoMaMayMoi() {
+    int maLonNhat = 0;
+
+    for (const MayTinhVanPhong& x : dsVanPhong) {
+        maLonNhat = max(maLonNhat, x.getMaMay());
+    }
+
+    for (const MayTinhGiaiTri& x : dsGiaiTri) {
+        maLonNhat = max(maLonNhat, x.getMaMay());
+    }
+
+    for (const MayChu& x : dsMayChu) {
+        maLonNhat = max(maLonNhat, x.getMaMay());
+    }
+
+    if (maLonNhat == numeric_limits<int>::max()) {
+        return 0;
+    }
+
+    return maLonNhat + 1;
+}
+
 bool maKhachDaTonTai(int ma) {
     for (const KhachHang& x : dsKhachHang) {
         if (x.getMaKH() == ma) {
@@ -470,66 +491,68 @@ bool maKhachDaTonTai(int ma) {
 }
 
 void nhapMayVanPhong() {
-    int ma;
     int cpcd;
     int psu;
     string ten;
     CauHinh ch;
 
-    nhapThongTinChung(ma, ten, ch, cpcd);
+    nhapThongTinChung(ten, ch, cpcd);
+    nhap("Nhap cong suat nguon: ", psu);
 
-    if (maMayDaTonTai(ma)) {
-        cout << "Ma may da ton tai, khong them!\n";
+    int ma = taoMaMayMoi();
+    if (ma == 0) {
+        cout << "Khong the tao ma may moi: da dat gioi han ma may!\n";
         return;
     }
 
-    nhap("Nhap cong suat nguon: ", psu);
     dsVanPhong.emplace_back(ma, ten, ch, cpcd, psu);
 
+    cout << "Ma may duoc tao: " << ma << "\n";
     cout << "Da them may tinh van phong!\n";
 }
 
 void nhapMayGiaiTri() {
-    int ma;
     int cpcd;
     int psu;
     string ten;
     string gpu;
     CauHinh ch;
 
-    nhapThongTinChung(ma, ten, ch, cpcd);
-
-    if (maMayDaTonTai(ma)) {
-        cout << "Ma may da ton tai, khong them!\n";
-        return;
-    }
-
+    nhapThongTinChung(ten, ch, cpcd);
     nhap("Nhap cong suat nguon: ", psu);
     nhap("Nhap do hoa (GPU): ", gpu);
 
+    int ma = taoMaMayMoi();
+    if (ma == 0) {
+        cout << "Khong the tao ma may moi: da dat gioi han ma may!\n";
+        return;
+    }
+
     dsGiaiTri.emplace_back(ma, ten, ch, cpcd, psu, gpu);
 
+    cout << "Ma may duoc tao: " << ma << "\n";
     cout << "Da them may tinh giai tri!\n";
 }
 
 void nhapMayChu()
 {
-    int ma;
     int cpcd;
     string ten;
     string lk;
     CauHinh ch;
 
-    nhapThongTinChung(ma, ten, ch, cpcd);
+    nhapThongTinChung(ten, ch, cpcd);
+    nhap("Nhap linh kien chuyen dung: ", lk);
 
-    if (maMayDaTonTai(ma)) {
-        cout << "Ma may da ton tai, khong them!\n";
+    int ma = taoMaMayMoi();
+    if (ma == 0) {
+        cout << "Khong the tao ma may moi: da dat gioi han ma may!\n";
         return;
     }
 
-    nhap("Nhap linh kien chuyen dung: ", lk);
     dsMayChu.emplace_back(ma, ten, ch, cpcd, lk);
 
+    cout << "Ma may duoc tao: " << ma << "\n";
     cout << "Da them may chu!\n";
 }
 
