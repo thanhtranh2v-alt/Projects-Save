@@ -9,26 +9,21 @@
 
 using namespace std;
 
-int chuanHoaSo(long long val)
-{
+int chuanHoaSo(long long val) {
     if (val <= 0 || val > numeric_limits<int>::max()) {
         return 0;
     }
-
     return static_cast<int>(val);
 }
 
-string chuanHoaChuoi(const string& s)
-{
+string chuanHoaChuoi(const string& s) {
     if (s.empty()) {
         return "Chua biet";
     }
-
     return s;
 }
 
-class CauHinh
-{
+class CauHinh {
 private:
     string boMachChu;
     string cpu;
@@ -40,33 +35,26 @@ public:
         : boMachChu(chuanHoaChuoi(bmc)),
           cpu(chuanHoaChuoi(c)),
           boNho(chuanHoaChuoi(bn)),
-          luuTru(chuanHoaChuoi(lt))
-    {
-    }
+          luuTru(chuanHoaChuoi(lt)) {}
 
-    string getBoMachChu() const
-    {
+    string getBoMachChu() const {
         return boMachChu;
     }
 
-    string getCPU() const
-    {
+    string getCPU() const {
         return cpu;
     }
 
-    string getBoNho() const
-    {
+    string getBoNho() const {
         return boNho;
     }
 
-    string getLuuTru() const
-    {
+    string getLuuTru() const {
         return luuTru;
     }
 };
 
-class MayTinh
-{
+class MayTinh {
 protected:
     int maMay;
     string tenMay;
@@ -75,128 +63,104 @@ protected:
 
 public:
     MayTinh(int ma = 0,
-            string ten = "",
-            CauHinh ch = CauHinh(),
-            int chiPhi = 0)
+        string ten = "",
+        CauHinh ch = CauHinh(),
+        int chiPhi = 0)
         : maMay(chuanHoaSo(ma)),
           tenMay(chuanHoaChuoi(ten)),
           cauHinh(ch),
-          cpcd(chuanHoaSo(chiPhi))
-    {
-    }
+          cpcd(chuanHoaSo(chiPhi)) {}
 
     virtual ~MayTinh() = default;
 
-    int getMaMay() const
-    {
+    int getMaMay() const {
         return maMay;
     }
 
-    string getTenMay() const
-    {
+    string getTenMay() const {
         return tenMay;
     }
 
-    CauHinh getCauHinh() const
-    {
+    CauHinh getCauHinh() const {
         return cauHinh;
     }
 
-    int getCPCD() const
-    {
+    int getCPCD() const {
         return cpcd;
     }
 
     virtual long long tinhGiaMua() const = 0;
 };
 
-class MayTinhVanPhong : public MayTinh
-{
+class MayTinhVanPhong : public MayTinh {
 protected:
     int congSuatNguon;
 
 public:
     MayTinhVanPhong(int ma = 0,
-                    string ten = "",
-                    CauHinh ch = CauHinh(),
-                    int chiPhi = 0,
-                    int psu = 0)
+        string ten = "",
+        CauHinh ch = CauHinh(),
+        int chiPhi = 0,
+        int psu = 0)
         : MayTinh(ma, ten, ch, chiPhi),
-          congSuatNguon(chuanHoaSo(psu))
-    {
-    }
+          congSuatNguon(chuanHoaSo(psu)) {}
 
-    int getCongSuatNguon() const
-    {
+    int getCongSuatNguon() const {
         return congSuatNguon;
     }
 
-    long long tinhGiaMua() const override
-    {
-        return static_cast<long long>(cpcd)
-             + static_cast<long long>(congSuatNguon) * 2000LL;
+    long long tinhGiaMua() const override {
+        return static_cast<long long>(cpcd) + static_cast<long long>(congSuatNguon) * 2000LL;
     }
 };
 
-class MayTinhGiaiTri : public MayTinhVanPhong
-{
+class MayTinhGiaiTri : public MayTinhVanPhong {
 private:
     string doHoa;
 
 public:
     MayTinhGiaiTri(int ma = 0,
-                   string ten = "",
-                   CauHinh ch = CauHinh(),
-                   int chiPhi = 0,
-                   int psu = 0,
-                   string gpu = "")
+        string ten = "",
+        CauHinh ch = CauHinh(),
+        int chiPhi = 0,
+        int psu = 0,
+        string gpu = "")
         : MayTinhVanPhong(ma, ten, ch, chiPhi, psu),
-          doHoa(chuanHoaChuoi(gpu))
-    {
-    }
+          doHoa(chuanHoaChuoi(gpu)) {}
 
-    string getDoHoa() const
-    {
+    string getDoHoa() const {
         return doHoa;
     }
 
-    long long tinhGiaMua() const override
-    {
+    long long tinhGiaMua() const override {
         long long phuPhiGpu = 0;
 
         if (doHoa != "Chua biet") {
             phuPhiGpu = 3000000LL;
         }
 
-        return static_cast<long long>(cpcd)
-             + static_cast<long long>(congSuatNguon) * 2500LL
-             + phuPhiGpu;
+        return static_cast<long long>(cpcd) + static_cast<long long>(congSuatNguon) * 2500LL + phuPhiGpu;
     }
 };
 
-class MayChu : public MayTinh
-{
+class MayChu : public MayTinh {
 private:
     string linhKienChuyenDung;
 
 public:
     MayChu(int ma = 0,
-           string ten = "",
-           CauHinh ch = CauHinh(),
-           int chiPhi = 0,
-           string lk = "")
+        string ten = "",
+        CauHinh ch = CauHinh(),
+        int chiPhi = 0,
+        string lk = "")
         : MayTinh(ma, ten, ch, chiPhi),
-          linhKienChuyenDung(chuanHoaChuoi(lk))
-    {
-    }
+          linhKienChuyenDung(chuanHoaChuoi(lk)) {}
 
-    string getLinhKienChuyenDung() const
-    {
+    string getLinhKienChuyenDung() const {
         return linhKienChuyenDung;
     }
 
-    long long tinhGiaMua() const override
-    {
+    long long tinhGiaMua() const override {
         long long phuPhiServer = 8000000LL;
 
         if (linhKienChuyenDung == "Chua biet") {
@@ -207,8 +171,7 @@ public:
     }
 };
 
-class KhachHang
-{
+class KhachHang {
 private:
     int maKH;
     string tenKH;
@@ -218,28 +181,22 @@ public:
     KhachHang(int ma = 0, string ten = "", string sdt = "")
         : maKH(chuanHoaSo(ma)),
           tenKH(chuanHoaChuoi(ten)),
-          soDienThoai(chuanHoaChuoi(sdt))
-    {
-    }
+          soDienThoai(chuanHoaChuoi(sdt)) {}
 
-    int getMaKH() const
-    {
+    int getMaKH() const {
         return maKH;
     }
 
-    string getTenKH() const
-    {
+    string getTenKH() const {
         return tenKH;
     }
 
-    string getSoDienThoai() const
-    {
+    string getSoDienThoai() const {
         return soDienThoai;
     }
 };
 
-struct Ngay
-{
+struct Ngay {
     int ngay;
     int thang;
     int nam;
@@ -247,13 +204,10 @@ struct Ngay
     Ngay(int d = 0, int m = 0, int y = 0)
         : ngay(chuanHoaSo(d)),
           thang(chuanHoaSo(m)),
-          nam(chuanHoaSo(y))
-    {
-    }
+          nam(chuanHoaSo(y)) {}
 };
 
-class DonBan
-{
+class DonBan {
 private:
     int maMay;
     int maKH;
@@ -265,27 +219,21 @@ public:
         : maMay(chuanHoaSo(mm)),
           maKH(chuanHoaSo(mkh)),
           ngayMua(nm),
-          soLuong(chuanHoaSo(sl))
-    {
-    }
+          soLuong(chuanHoaSo(sl)) {}
 
-    int getMaMay() const
-    {
+    int getMaMay() const {
         return maMay;
     }
 
-    int getMaKH() const
-    {
+    int getMaKH() const {
         return maKH;
     }
 
-    Ngay getNgayMua() const
-    {
+    Ngay getNgayMua() const {
         return ngayMua;
     }
 
-    int getSoLuong() const
-    {
+    int getSoLuong() const {
         return soLuong;
     }
 };
@@ -296,8 +244,7 @@ vector<MayChu> dsMayChu;
 vector<KhachHang> dsKhachHang;
 vector<DonBan> dsDonBan;
 
-void xoaManHinh()
-{
+void xoaManHinh() {
 #ifdef _WIN32
     system("cls");
 #else
@@ -338,8 +285,7 @@ void nhap(const string& nhan, int& kq)
     } while (kq == 0);
 }
 
-void nhap(const string& nhan, string& kq, int loai = 1)
-{
+void nhap(const string& nhan, string& kq, int loai = 1) {
     bool hopLe;
 
     do {
@@ -363,7 +309,7 @@ void nhap(const string& nhan, string& kq, int loai = 1)
 
             for (char c : kq) {
                 bool laChu = (c >= 'a' && c <= 'z')
-                          || (c >= 'A' && c <= 'Z');
+                    || (c >= 'A' && c <= 'Z');
                 bool laSo = c >= '0' && c <= '9';
 
                 if (laChu) {
@@ -378,9 +324,9 @@ void nhap(const string& nhan, string& kq, int loai = 1)
                 }
                 else {
                     bool kyTuChoPhep = c == ' '
-                                     || c == '-'
-                                     || c == '.'
-                                     || c == '/';
+                        || c == '-'
+                        || c == '.'
+                        || c == '/';
 
                     if (!laChu && !laSo && !kyTuChoPhep) {
                         hopLe = false;
@@ -400,11 +346,7 @@ void nhap(const string& nhan, string& kq, int loai = 1)
     } while (!hopLe);
 }
 
-void nhapThongTinChung(int& ma,
-                       string& ten,
-                       CauHinh& ch,
-                       int& cpcd)
-{
+void nhapThongTinChung(int& ma, string& ten, CauHinh& ch, int& cpcd) {
     string bmc;
     string cpu;
     string bn;
@@ -422,8 +364,7 @@ void nhapThongTinChung(int& ma,
     nhap("Nhap chi phi co dinh (CPCD): ", cpcd);
 }
 
-bool ngayHopLe(int d, int m, int y)
-{
+bool ngayHopLe(int d, int m, int y) {
     if (y < 1900 || m < 1 || m > 12 || d < 1) {
         return false;
     }
@@ -434,7 +375,7 @@ bool ngayHopLe(int d, int m, int y)
     };
 
     bool namNhuan = (y % 400 == 0)
-                 || (y % 4 == 0 && y % 100 != 0);
+        || (y % 4 == 0 && y % 100 != 0);
 
     if (namNhuan) {
         ngayTrongThang[2] = 29;
@@ -443,8 +384,7 @@ bool ngayHopLe(int d, int m, int y)
     return d <= ngayTrongThang[m];
 }
 
-bool maMayDaTonTai(int ma)
-{
+bool maMayDaTonTai(int ma) {
     for (const MayTinhVanPhong& x : dsVanPhong) {
         if (x.getMaMay() == ma) {
             return true;
@@ -466,8 +406,7 @@ bool maMayDaTonTai(int ma)
     return false;
 }
 
-bool maKhachDaTonTai(int ma)
-{
+bool maKhachDaTonTai(int ma) {
     for (const KhachHang& x : dsKhachHang) {
         if (x.getMaKH() == ma) {
             return true;
@@ -477,8 +416,7 @@ bool maKhachDaTonTai(int ma)
     return false;
 }
 
-void nhapMayVanPhong()
-{
+void nhapMayVanPhong() {
     int ma;
     int cpcd;
     int psu;
@@ -498,8 +436,7 @@ void nhapMayVanPhong()
     cout << "Da them may tinh van phong!\n";
 }
 
-void nhapMayGiaiTri()
-{
+void nhapMayGiaiTri() {
     int ma;
     int cpcd;
     int psu;
@@ -543,8 +480,7 @@ void nhapMayChu()
     cout << "Da them may chu!\n";
 }
 
-void nhapKhachHang()
-{
+void nhapKhachHang() {
     int ma;
     string ten;
     string sdt;
@@ -564,8 +500,7 @@ void nhapKhachHang()
     cout << "Da them khach hang!\n";
 }
 
-void nhapDonBan()
-{
+void nhapDonBan() {
     int maMay;
     int maKH;
     int d;
@@ -606,19 +541,16 @@ void nhapDonBan()
     cout << "Da them don ban!\n";
 }
 
-void ghiInt(ofstream& f, int32_t value)
-{
+void ghiInt(ofstream& f, int32_t value) {
     f.write(reinterpret_cast<const char*>(&value), sizeof(value));
 }
 
-bool docInt(ifstream& f, int32_t& value)
-{
+bool docInt(ifstream& f, int32_t& value) {
     f.read(reinterpret_cast<char*>(&value), sizeof(value));
     return f.good();
 }
 
-void ghiString(ofstream& f, const string& s)
-{
+void ghiString(ofstream& f, const string& s) {
     uint32_t len = static_cast<uint32_t>(s.size());
 
     f.write(reinterpret_cast<const char*>(&len), sizeof(len));
@@ -628,8 +560,7 @@ void ghiString(ofstream& f, const string& s)
     }
 }
 
-bool docString(ifstream& f, string& s)
-{
+bool docString(ifstream& f, string& s) {
     uint32_t len = 0;
 
     f.read(reinterpret_cast<char*>(&len), sizeof(len));
@@ -648,20 +579,17 @@ bool docString(ifstream& f, string& s)
     return f.good();
 }
 
-void ghiHeader(ofstream& f, const char* magic)
-{
+void ghiHeader(ofstream& f, const char* magic) {
     ghiString(f, magic);
 }
 
-bool docHeader(ifstream& f, const char* magic)
-{
+bool docHeader(ifstream& f, const char* magic) {
     string s;
 
     return docString(f, s) && s == magic;
 }
 
-bool ghiCount(ofstream& f, size_t count)
-{
+bool ghiCount(ofstream& f, size_t count) {
     if (count > 100000) {
         return false;
     }
@@ -672,8 +600,7 @@ bool ghiCount(ofstream& f, size_t count)
     return f.good();
 }
 
-bool docCount(ifstream& f, size_t& count)
-{
+bool docCount(ifstream& f, size_t& count) {
     uint32_t value = 0;
 
     f.read(reinterpret_cast<char*>(&value), sizeof(value));
@@ -686,16 +613,14 @@ bool docCount(ifstream& f, size_t& count)
     return true;
 }
 
-void ghiCauHinh(ofstream& f, const CauHinh& ch)
-{
+void ghiCauHinh(ofstream& f, const CauHinh& ch) {
     ghiString(f, ch.getBoMachChu());
     ghiString(f, ch.getCPU());
     ghiString(f, ch.getBoNho());
     ghiString(f, ch.getLuuTru());
 }
 
-bool docCauHinh(ifstream& f, CauHinh& ch)
-{
+bool docCauHinh(ifstream& f, CauHinh& ch) {
     string bmc;
     string cpu;
     string boNho;
@@ -712,8 +637,7 @@ bool docCauHinh(ifstream& f, CauHinh& ch)
     return true;
 }
 
-void ghiMayVanPhong(ofstream& f, const MayTinhVanPhong& mt)
-{
+void ghiMayVanPhong(ofstream& f, const MayTinhVanPhong& mt) {
     ghiInt(f, mt.getMaMay());
     ghiString(f, mt.getTenMay());
     ghiCauHinh(f, mt.getCauHinh());
@@ -721,8 +645,7 @@ void ghiMayVanPhong(ofstream& f, const MayTinhVanPhong& mt)
     ghiInt(f, mt.getCongSuatNguon());
 }
 
-bool docMayVanPhong(ifstream& f, MayTinhVanPhong& mt)
-{
+bool docMayVanPhong(ifstream& f, MayTinhVanPhong& mt) {
     int32_t ma = 0;
     int32_t cpcd = 0;
     int32_t psu = 0;
@@ -741,8 +664,7 @@ bool docMayVanPhong(ifstream& f, MayTinhVanPhong& mt)
     return true;
 }
 
-void ghiMayGiaiTri(ofstream& f, const MayTinhGiaiTri& mt)
-{
+void ghiMayGiaiTri(ofstream& f, const MayTinhGiaiTri& mt) {
     ghiInt(f, mt.getMaMay());
     ghiString(f, mt.getTenMay());
     ghiCauHinh(f, mt.getCauHinh());
@@ -751,8 +673,7 @@ void ghiMayGiaiTri(ofstream& f, const MayTinhGiaiTri& mt)
     ghiString(f, mt.getDoHoa());
 }
 
-bool docMayGiaiTri(ifstream& f, MayTinhGiaiTri& mt)
-{
+bool docMayGiaiTri(ifstream& f, MayTinhGiaiTri& mt) {
     int32_t ma = 0;
     int32_t cpcd = 0;
     int32_t psu = 0;
@@ -773,8 +694,7 @@ bool docMayGiaiTri(ifstream& f, MayTinhGiaiTri& mt)
     return true;
 }
 
-void ghiMayChu(ofstream& f, const MayChu& mt)
-{
+void ghiMayChu(ofstream& f, const MayChu& mt) {
     ghiInt(f, mt.getMaMay());
     ghiString(f, mt.getTenMay());
     ghiCauHinh(f, mt.getCauHinh());
@@ -782,8 +702,7 @@ void ghiMayChu(ofstream& f, const MayChu& mt)
     ghiString(f, mt.getLinhKienChuyenDung());
 }
 
-bool docMayChu(ifstream& f, MayChu& mt)
-{
+bool docMayChu(ifstream& f, MayChu& mt) {
     int32_t ma = 0;
     int32_t cpcd = 0;
     string ten;
@@ -802,8 +721,7 @@ bool docMayChu(ifstream& f, MayChu& mt)
     return true;
 }
 
-void ghiTatCaFile()
-{
+void ghiTatCaFile() {
     ofstream f1("MayTinhVanPhong.bin", ios::binary | ios::trunc);
 
     ghiHeader(f1, "VP1");
@@ -852,8 +770,7 @@ void ghiTatCaFile()
     cout << "Da ghi du lieu may tinh ra 3 file!\n";
 }
 
-void docTatCaFile()
-{
+void docTatCaFile() {
     ifstream f1("MayTinhVanPhong.bin", ios::binary);
 
     if (f1.is_open()) {
@@ -944,15 +861,13 @@ void docTatCaFile()
     cout << "Da doc du lieu may tinh tu file!\n";
 }
 
-void ghiNgay(ofstream& f, const Ngay& ngay)
-{
+void ghiNgay(ofstream& f, const Ngay& ngay) {
     ghiInt(f, ngay.ngay);
     ghiInt(f, ngay.thang);
     ghiInt(f, ngay.nam);
 }
 
-bool docNgay(ifstream& f, Ngay& ngay)
-{
+bool docNgay(ifstream& f, Ngay& ngay) {
     int32_t d = 0;
     int32_t m = 0;
     int32_t y = 0;
@@ -971,8 +886,7 @@ bool docNgay(ifstream& f, Ngay& ngay)
     return true;
 }
 
-void ghiFileKhachHang()
-{
+void ghiFileKhachHang() {
     ofstream f("KhachHang.bin", ios::binary | ios::trunc);
 
     ghiHeader(f, "KH1");
@@ -994,8 +908,7 @@ void ghiFileKhachHang()
     cout << "Da ghi danh sach khach hang ra file!\n";
 }
 
-void docFileKhachHang()
-{
+void docFileKhachHang() {
     ifstream f("KhachHang.bin", ios::binary);
 
     if (f.is_open()) {
@@ -1032,8 +945,7 @@ void docFileKhachHang()
     cout << "Da doc danh sach khach hang tu file!\n";
 }
 
-void ghiFileDonBan()
-{
+void ghiFileDonBan() {
     ofstream f("DonBan.bin", ios::binary | ios::trunc);
 
     ghiHeader(f, "DB1");
@@ -1056,8 +968,7 @@ void ghiFileDonBan()
     cout << "Da ghi danh sach don ban ra file!\n";
 }
 
-void docFileDonBan()
-{
+void docFileDonBan() {
     ifstream f("DonBan.bin", ios::binary);
 
     if (f.is_open()) {
@@ -1096,8 +1007,7 @@ void docFileDonBan()
     cout << "Da doc danh sach don ban tu file!\n";
 }
 
-const MayTinh* timMayTheoMa(int maTim, string& loaiMay)
-{
+const MayTinh* timMayTheoMa(int maTim, string& loaiMay) {
     for (const MayTinhVanPhong& mt : dsVanPhong) {
         if (mt.getMaMay() == maTim) {
             loaiMay = "May tinh van phong";
@@ -1123,8 +1033,7 @@ const MayTinh* timMayTheoMa(int maTim, string& loaiMay)
     return nullptr;
 }
 
-const KhachHang* timKhachTheoMa(int maKH)
-{
+const KhachHang* timKhachTheoMa(int maKH) {
     for (const KhachHang& kh : dsKhachHang) {
         if (kh.getMaKH() == maKH) {
             return &kh;
@@ -1134,8 +1043,7 @@ const KhachHang* timKhachTheoMa(int maKH)
     return nullptr;
 }
 
-bool timKiemMayTinh()
-{
+bool timKiemMayTinh() {
     int maTim;
     nhap("Nhap ma may tinh can tim: ", maTim);
 
@@ -1185,12 +1093,12 @@ bool timKiemMayTinh()
         }
 
         cout << " | Ngay mua: "
-             << ngay.ngay << "/" << ngay.thang << "/" << ngay.nam;
+            << ngay.ngay << "/" << ngay.thang << "/" << ngay.nam;
         cout << " | So luong: " << db.getSoLuong();
         cout << " | Thanh tien: "
-             << static_cast<long long>(db.getSoLuong())
-                * mt->tinhGiaMua()
-             << "\n";
+            << static_cast<long long>(db.getSoLuong())
+            * mt->tinhGiaMua()
+            << "\n";
     }
 
     if (!daDuocMua) {
@@ -1200,15 +1108,13 @@ bool timKiemMayTinh()
     return true;
 }
 
-long long doiNgayRaSo(const Ngay& ngay)
-{
+long long doiNgayRaSo(const Ngay& ngay) {
     return static_cast<long long>(ngay.nam) * 10000LL
-         + static_cast<long long>(ngay.thang) * 100LL
-         + ngay.ngay;
+        + static_cast<long long>(ngay.thang) * 100LL
+        + ngay.ngay;
 }
 
-void nhapNgayChuan(const string& tieuDe, Ngay& kq)
-{
+void nhapNgayChuan(const string& tieuDe, Ngay& kq) {
     int d;
     int m;
     int y;
@@ -1228,8 +1134,7 @@ void nhapNgayChuan(const string& tieuDe, Ngay& kq)
     kq = Ngay(d, m, y);
 }
 
-void locKetQuaTheoNgay()
-{
+void locKetQuaTheoNgay() {
     int maTim;
     nhap("Nhap ma may tinh can loc: ", maTim);
 
@@ -1261,11 +1166,11 @@ void locKetQuaTheoNgay()
 
     cout << "\n=== KET QUA LOC ===\n";
     cout << "May: " << mt->getMaMay() << " - " << mt->getTenMay()
-         << " (" << loaiMay << ")\n";
+        << " (" << loaiMay << ")\n";
     cout << "Cau hinh: " << ch.getBoMachChu()
-         << " | " << ch.getCPU()
-         << " | " << ch.getBoNho()
-         << " | " << ch.getLuuTru() << "\n";
+        << " | " << ch.getCPU()
+        << " | " << ch.getBoNho()
+        << " | " << ch.getLuuTru() << "\n";
     cout << "Gia mua : " << mt->tinhGiaMua() << "\n";
 
     ofstream f("KetQuaLoc.txt", ios::trunc);
@@ -1273,13 +1178,13 @@ void locKetQuaTheoNgay()
     if (f.is_open()) {
         f << "MaMay|TenMay|LoaiMay|BoMachChu|CPU|BoNho|LuuTru|GiaMua\n";
         f << mt->getMaMay() << "|"
-          << mt->getTenMay() << "|"
-          << loaiMay << "|"
-          << ch.getBoMachChu() << "|"
-          << ch.getCPU() << "|"
-          << ch.getBoNho() << "|"
-          << ch.getLuuTru() << "|"
-          << mt->tinhGiaMua() << "\n\n";
+            << mt->getTenMay() << "|"
+            << loaiMay << "|"
+            << ch.getBoMachChu() << "|"
+            << ch.getCPU() << "|"
+            << ch.getBoNho() << "|"
+            << ch.getLuuTru() << "|"
+            << mt->tinhGiaMua() << "\n\n";
 
         f << "MaKH|TenKH|SDT|NgayMua|SoLuong|ThanhTien\n";
     }
@@ -1305,23 +1210,23 @@ void locKetQuaTheoNgay()
         string sdt = kh != nullptr ? kh->getSoDienThoai() : "Chua ro";
 
         long long thanhTien = static_cast<long long>(db.getSoLuong())
-                            * mt->tinhGiaMua();
+            * mt->tinhGiaMua();
 
         cout << "- Ma KH: " << db.getMaKH()
-             << " | Ten KH: " << tenKH
-             << " | SDT: " << sdt
-             << " | Ngay mua: "
-             << ngay.ngay << "/" << ngay.thang << "/" << ngay.nam
-             << " | SL: " << db.getSoLuong()
-             << " | Thanh tien: " << thanhTien << "\n";
+            << " | Ten KH: " << tenKH
+            << " | SDT: " << sdt
+            << " | Ngay mua: "
+            << ngay.ngay << "/" << ngay.thang << "/" << ngay.nam
+            << " | SL: " << db.getSoLuong()
+            << " | Thanh tien: " << thanhTien << "\n";
 
         if (f.is_open()) {
             f << db.getMaKH() << "|"
-              << tenKH << "|"
-              << sdt << "|"
-              << ngay.ngay << "/" << ngay.thang << "/" << ngay.nam << "|"
-              << db.getSoLuong() << "|"
-              << thanhTien << "\n";
+                << tenKH << "|"
+                << sdt << "|"
+                << ngay.ngay << "/" << ngay.thang << "/" << ngay.nam << "|"
+                << db.getSoLuong() << "|"
+                << thanhTien << "\n";
         }
     }
 
@@ -1339,8 +1244,7 @@ void locKetQuaTheoNgay()
     }
 }
 
-void thongKeDoanhSoKhachHang()
-{
+void thongKeDoanhSoKhachHang() {
     cout << "\n=== THONG KE DOANH SO THEO KHACH HANG ===\n";
 
     bool coDuLieu = false;
@@ -1363,7 +1267,7 @@ void thongKeDoanhSoKhachHang()
             }
 
             long long thanhTien = static_cast<long long>(db.getSoLuong())
-                                * mt->tinhGiaMua();
+                * mt->tinhGiaMua();
 
             if (loaiMay == "May tinh van phong") {
                 dsVanPhong += thanhTien;
@@ -1382,8 +1286,8 @@ void thongKeDoanhSoKhachHang()
             coDuLieu = true;
 
             cout << "Khach hang: " << kh.getTenKH()
-                 << " (Ma: " << kh.getMaKH()
-                 << ", SDT: " << kh.getSoDienThoai() << ")\n";
+                << " (Ma: " << kh.getMaKH()
+                << ", SDT: " << kh.getSoDienThoai() << ")\n";
             cout << "  - May tinh van phong : " << dsVanPhong << "\n";
             cout << "  - May tinh giai tri  : " << dsGiaiTri << "\n";
             cout << "  - May chu            : " << dsMayChu << "\n";
@@ -1396,8 +1300,7 @@ void thongKeDoanhSoKhachHang()
     }
 }
 
-bool nhapLuaChon(int& luaChon)
-{
+bool nhapLuaChon(int& luaChon) {
     if (!(cin >> luaChon)) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -1408,14 +1311,12 @@ bool nhapLuaChon(int& luaChon)
     return true;
 }
 
-void dungNhapEnter()
-{
+void dungNhapEnter() {
     cout << "Go Enter de tiep tuc...";
     cin.get();
 }
 
-void menuMayTinh()
-{
+void menuMayTinh() {
     int luaChon;
 
     do {
@@ -1490,8 +1391,7 @@ void menuMayTinh()
     } while (luaChon != 0);
 }
 
-void menuKhachHang()
-{
+void menuKhachHang() {
     int luaChon;
 
     do {
@@ -1544,8 +1444,7 @@ void menuKhachHang()
     } while (luaChon != 0);
 }
 
-void menuDonBan()
-{
+void menuDonBan() {
     int luaChon;
 
     do {
@@ -1598,8 +1497,7 @@ void menuDonBan()
     } while (luaChon != 0);
 }
 
-void menuTimKiem()
-{
+void menuTimKiem() {
     int luaChon;
 
     do {
@@ -1644,8 +1542,7 @@ void menuTimKiem()
     } while (luaChon != 0);
 }
 
-void menu()
-{
+void menu() {
     int luaChon;
 
     do {
@@ -1695,8 +1592,8 @@ void menu()
     } while (true);
 }
 
-int main()
-{
+int main() {
     menu();
     return 0;
 }
+
