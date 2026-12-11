@@ -142,6 +142,8 @@ public:
         return cpcd;
     }
 
+    static int taoMaMayMoi();
+
     virtual long long tinhGiaMua() const = 0;
 };
 
@@ -458,7 +460,7 @@ bool maMayDaTonTai(int ma) {
     return false;
 }
 
-int taoMaMayMoi() {
+int MayTinh::taoMaMayMoi() {
     int maLonNhat = 0;
 
     for (const MayTinhVanPhong& x : dsVanPhong) {
@@ -499,7 +501,7 @@ void nhapMayVanPhong() {
     nhapThongTinChung(ten, ch, cpcd);
     nhap("Nhap cong suat nguon: ", psu);
 
-    int ma = taoMaMayMoi();
+    int ma = MayTinh::taoMaMayMoi();
     if (ma == 0) {
         cout << "Khong the tao ma may moi: da dat gioi han ma may!\n";
         return;
@@ -522,7 +524,7 @@ void nhapMayGiaiTri() {
     nhap("Nhap cong suat nguon: ", psu);
     nhap("Nhap do hoa (GPU): ", gpu);
 
-    int ma = taoMaMayMoi();
+    int ma = MayTinh::taoMaMayMoi();
     if (ma == 0) {
         cout << "Khong the tao ma may moi: da dat gioi han ma may!\n";
         return;
@@ -544,7 +546,7 @@ void nhapMayChu()
     nhapThongTinChung(ten, ch, cpcd);
     nhap("Nhap linh kien chuyen dung: ", lk);
 
-    int ma = taoMaMayMoi();
+    int ma = MayTinh::taoMaMayMoi();
     if (ma == 0) {
         cout << "Khong the tao ma may moi: da dat gioi han ma may!\n";
         return;
