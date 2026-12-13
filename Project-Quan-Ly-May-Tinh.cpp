@@ -15,6 +15,17 @@ Một công ty bán Máy tính có tên là “Công ty trách nhiệm hữu h�
 Tất cả các thông tin của 1 Máy tính là phải có, nếu không có thì đối với dữ liệu kiểu số thì sẽ mang giá trị 0, 
 đối với dữ liệu kiểu chữ thì có chữ “Chưa biết”. Công ty lưu trữ danh sách riêng cho 3 loại máy tính này. 
 
+0.1. Thư viện và chuẩn hóa dữ liệu
+  + #include: <algorithm>, <cstdint>, <cstdlib>, <fstream>, <iostream>, <limits>, <string>, <vector>.
+  + chuanHoaSo()
+  + chuanHoaChuoi()
+0.2. Hàm nhập và tiện ích dùng chung
+  + nhap(const string&, int&)
+  + nhap(const string&, string&, int)
+  + nhapLuaChon()
+  + dungNhapEnter()
+  + xoaManHinh()
+  
 ------------------ Yêu cầu: 
 Câu 1.	Thiết kế chi tiết các class phù hợp (có thuộc tính và phương thức, bao gồm phương thức khởi tạo) 
 với ngôn ngữ C# và với yêu cầu phải thể hiện được 4 đặc trưng của hướng đối tượng OOP.
@@ -22,41 +33,34 @@ với ngôn ngữ C# và với yêu cầu phải thể hiện được 4 đặc 
 - Các ràng buộc của thuộc tính và biểu thức có tham số của các phương thức thì tùy ý lựa chọn cho hợp lý.
 Viết trước các phần nền tảng:
 
-1.1. #include thư viện:
-  + <string>, <vector>, <fstream>, <iostream>, <limits>
+1.1. Class CauHinh
+  + Thuộc tính bo mạch chủ, CPU, bộ nhớ, lưu trữ.
+  + Constructor.
+  + Các getter.
+1.2. Class cơ sở MayTinh
+  + Thuộc tính maMay, tenMay, cauHinh, cpcd.
+  + Constructor và getter.
+  + Khai báo hàm tạo mã máy: static int taoMaMayMoi();
+  + Hàm giá mua thuần ảo: virtual long long tinhGiaMua() const = 0;
+  + Destructor ảo.
+1.3. Các class kế thừa
+  + MayTinhVanPhong : public MayTinh
+  + Thêm công suất nguồn.
+  + Override tinhGiaMua().
 
-1.2. Hàm chuẩn hóa dữ liệu:
-  + chuanHoaSo()
-  + chuanHoaChuoi()
+  + MayTinhGiaiTri : public MayTinhVanPhong
+  + Thêm đồ họa.
+  + Override tinhGiaMua().
 
-1.3. Class CauHinh:
-  + Bo mạch chủ
-  + CPU
-  + Bộ nhớ
-  + Lưu trữ
-  + Các getter và constructor
-  + Class Ngay.
-
-1.4. Class cơ sở MayTinh:
-  + Thuộc tính maMay, tenMay, cauHinh, cpcd
-  + Constructor
-  + Các getter
-  + Hàm tạo mã máy
-  + virtual long long tinhGiaMua() const = 0
-
-1.5. Các class kế thừa:
-  + MayTinhVanPhong
-  + MayTinhGiaiTri
-  + MayChu
-  + Class KhachHang và DonBan.
-
-1.6. Khai báo danh sách:
+  + MayChu : public MayTinh
+  + Thêm linh kiện chuyên dụng.
+  + Override tinhGiaMua().
+  
+1.4. Danh sách máy tính
   + vector<MayTinhVanPhong> dsVanPhong;
   + vector<MayTinhGiaiTri> dsGiaiTri;
   + vector<MayChu> dsMayChu;
-  + vector<KhachHang> dsKhachHang;
-  + vector<DonBan> dsDonBan;
-
+  
 Bốn đặc trưng OOP trong phần này:
 Đóng gói: thuộc tính private/protected, truy cập bằng getter.
 Kế thừa: lớp con kế thừa MayTinh.
@@ -69,28 +73,28 @@ Câu 2.	Viết chương trình hiển thị thông báo ra màn hình yêu cầu
 - Tập tin lưu này có cấu trúc là dòng đầu tiên là các thuộc tính và dòng thứ 2 trở đi là thông tin cụ thể của một Máy tính tương ứng. 
 - Khi người dùng nhập xong thì hỏi nếu đồng ý thì nhập tiếp hoặc không đồng ý thì kết thúc quá trình nhập.
 
-Viết sau Câu 1:
-
-2.1. Các hàm nhập thông tin
+2.1. Hàm nhập và tạo mã
   + nhapThongTinChung()
-  + taoMaMayMoi()
+  + Định nghĩa MayTinh::taoMaMayMoi() — đặt sau khi khai báo các danh sách máy vì hàm cần duyệt cả ba danh sách.
   + maMayDaTonTai()
   + nhapMayVanPhong()
   + nhapMayGiaiTri()
   + nhapMayChu()
-
-2.2. Các hàm ghi máy ra file:
+2.2. Hàm hỗ trợ đọc/ghi file
+Nếu dùng định dạng nhị phân như chương trình hiện tại, viết các hàm dùng chung:
+  + ghiInt(), docInt()
+  + ghiString(), docString()
+  + ghiHeader(), docHeader()
+  + ghiCount(), docCount()
+  + ghiCauHinh(), docCauHinh()
+2.3. Ghi và đọc máy tính
   + ghiMayVanPhong()
   + ghiMayGiaiTri()
   + ghiMayChu()
   + ghiTatCaFile()
-
-2.3. Các hàm đọc máy từ file:
-  + docMayVanPhong()
-  + docMayGiaiTri()
-  + docMayChu()
-  + docTatCaFile()
-  + Menu nhập máy tính.
+  + docTatCaFile() — đọc các danh sách máy tính từ file.
+2.4. Menu máy tính
+  + menuMayTinh()
 
 Câu 3.	Viết chương trình hiển thị thông báo ra màn hình yêu cầu nhập 1 thông số của 1 Khách hàng (phải nhập đầy đủ thông tin):
 - Mã khách hàng; Tên Khách hàng; Số điện thoại. 
@@ -98,12 +102,17 @@ Câu 3.	Viết chương trình hiển thị thông báo ra màn hình yêu cầu
 - Tập tin lưu này có cấu trúc là dòng đầu tiên là các thuộc tính và dòng thứ 2 trở đi là thông tin cụ thể của một Khách hàng. 
 - Khi người dùng nhập xong thì hỏi nếu đồng ý thì nhập tiếp hoặc không đồng ý thì kết thúc quá trình nhập.
 
-3.1. Viết tiếp:
-  + nhapKhachHang()
+3.1. Class KhachHang
+  + Thuộc tính maKH, tenKH, soDienThoai.
+  + Constructor và các getter.
+3.2. Danh sách khách hàng
+  + vector<KhachHang> dsKhachHang;
+3.3. Hàm quản lý khách hàng
   + maKhachDaTonTai()
+  + nhapKhachHang()
   + ghiFileKhachHang()
   + docFileKhachHang()
-  + Menu quản lý khách hàng.
+  + menuKhachHang()
 
 Câu 4.	Viết chương trình yêu cầu nhập vào một Đơn bán máy tính gồm có: 
 - Mã Máy tính; Mã Khách hàng; Ngày mua (Ngày tháng năm); Số lượng. 
@@ -111,12 +120,21 @@ Câu 4.	Viết chương trình yêu cầu nhập vào một Đơn bán máy tín
 - Lưu thông tin các Đơn mua máy tính trong bộ nhớ và trong tập tin. 
 - Tập tin lưu này có cấu trúc là dòng đầu tiên là các thuộc tính và dòng thứ 2 trở đi là thông tin cụ thể của một Đơn bán máy tính.
 
-4.1. Viết tiếp:
+4.1. Class Ngay
+  + Thuộc tính ngay, thang, nam.
+  + Constructor.
+4.2. Class DonBan
+  + Thuộc tính maMay, maKH, ngayMua kiểu Ngay, soLuong.
+  + Constructor và các getter.
+4.3. Danh sách đơn bán
+  + vector<DonBan> dsDonBan;
+4.4. Hàm quản lý đơn bán
   + ngayHopLe()
   + nhapDonBan()
+  + Hàm hỗ trợ ghi/đọc ngày: ghiNgay(), docNgay() — nếu dùng file nhị phân.
   + ghiFileDonBan()
   + docFileDonBan()
-  + Menu quản lý đơn bán.
+  + menuDonBan()
 
 Câu 5.	Viết chương trình để tìm kiếm thông tin của Máy tính như sau: 
 - Hiển thị thông báo ra màn hình yêu cầu nhập vào mã Máy tính cần tìm; 
@@ -125,39 +143,37 @@ Câu 5.	Viết chương trình để tìm kiếm thông tin của Máy tính nh�
 - nếu có thì hiển thị tình trạng hiện thời của nó đầy đủ được mua do Khách hàng nào và với thông tin khác.
 
 5.1 Viết tiếp:
-  + timMayTheoMa()
-  + timKiemMayTinh()
+  + timMayTheoMa() — tìm mã máy trong ba danh sách.
+  + timKhachTheoMa() — tìm thông tin khách hàng theo mã.
+  + timKiemMayTinh() — hiển thị thông tin máy và các đơn bán liên quan.
 Hàm này sẽ tìm máy trong ba danh sách, sau đó kiểm tra các đơn bán có mua mã máy đó.
 
 Câu 6.	Viết chương trình lọc kết quả tìm kiếm của câu 5, 
-yêu cầu nhập vào ngày bắt đầu và ngày kết thúc và thực hiện hiển thị đầy đủ các thông tin liên quan và lưu kết quả lại vào trong một tập tin.
+yêu cầu nhập vào ngày bắt đầu và ngày kết thúc và thực hiện hiển thị đầy đủ các thông tin liên quan và lưu kết quả lại vào trong một tập tin
 
 6.1. Viết tiếp:
   + doiNgayRaSo()
   + nhapNgayChuan()
-  + locKetQuaTheoNgay()
-Hàm ghi kết quả lọc ra file.
+  + locKetQuaTheoNgay() - lọc đơn bán theo mã máy và khoảng ngày, hiển thị kết quả và ghi file KetQuaLoc.txt
 
 Câu 7.	Viết chương trình để thống kê doanh số theo từng khách hàng có mua Máy tính (theo từng loại).
 
-7.1. Viết cuối phần xử lý:
-thongKeDoanhSoKhachHang()
-
-7.2. Sau đó viết:
-  + menuMayTinh()
-  + menuKhachHang()
-  + menuDonBan()
-  + menuTimKiem()
-  + menu()
-  + main() gọi menu()
+7.1. Thống kê
+  + thongKeDoanhSoKhachHang()
+7.2. Menu tìm kiếm và menu chính
+  + menuTimKiem() — gọi tìm kiếm, lọc và thống kê.
+  + menu() — gọi các menu quản lý máy, khách hàng, đơn bán và tìm kiếm.
+  + main() — gọi menu().
 
 Luồng chạy tổng quát là:
-main()
-  -> menu()
-  -> menu con
-  -> hàm nhập
-  -> hàm lưu file
-  -> hàm tìm kiếm hoặc thống kê
+Thư viện và hàm dùng chung
+Câu 1: CauHinh, MayTinh, các class kế thừa, danh sách máy
+Câu 2: nhập máy, tạo mã, hỗ trợ file, đọc/ghi máy, menu máy tính
+Câu 3: KhachHang, danh sách và các hàm/menu khách hàng
+Câu 4: Ngay, DonBan, danh sách và các hàm/menu đơn bán
+Câu 5: tìm máy và khách hàng, hiển thị thông tin
+Câu 6: đổi ngày, nhập ngày, lọc và ghi kết quả
+Câu 7: thống kê, menu tìm kiếm, menu chính, main
 */
 
 #include <algorithm>
