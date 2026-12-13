@@ -20,6 +20,48 @@ Câu 1.	Thiết kế chi tiết các class phù hợp (có thuộc tính và ph�
 với ngôn ngữ C# và với yêu cầu phải thể hiện được 4 đặc trưng của hướng đối tượng OOP.
 
 - Các ràng buộc của thuộc tính và biểu thức có tham số của các phương thức thì tùy ý lựa chọn cho hợp lý.
+Viết trước các phần nền tảng:
+
+1.1. #include thư viện:
+  + <string>, <vector>, <fstream>, <iostream>, <limits>
+
+1.2. Hàm chuẩn hóa dữ liệu:
+  + chuanHoaSo()
+  + chuanHoaChuoi()
+
+1.3. Class CauHinh:
+  + Bo mạch chủ
+  + CPU
+  + Bộ nhớ
+  + Lưu trữ
+  + Các getter và constructor
+  + Class Ngay.
+
+1.4. Class cơ sở MayTinh:
+  + Thuộc tính maMay, tenMay, cauHinh, cpcd
+  + Constructor
+  + Các getter
+  + Hàm tạo mã máy
+  + virtual long long tinhGiaMua() const = 0
+
+1.5. Các class kế thừa:
+  + MayTinhVanPhong
+  + MayTinhGiaiTri
+  + MayChu
+  + Class KhachHang và DonBan.
+
+1.6. Khai báo danh sách:
+  + vector<MayTinhVanPhong> dsVanPhong;
+  + vector<MayTinhGiaiTri> dsGiaiTri;
+  + vector<MayChu> dsMayChu;
+  + vector<KhachHang> dsKhachHang;
+  + vector<DonBan> dsDonBan;
+
+Bốn đặc trưng OOP trong phần này:
+Đóng gói: thuộc tính private/protected, truy cập bằng getter.
+Kế thừa: lớp con kế thừa MayTinh.
+Đa hình: từng lớp override tinhGiaMua().
+Trừu tượng: MayTinh có hàm thuần ảo tinhGiaMua().
 
 Câu 2.	Viết chương trình hiển thị thông báo ra màn hình yêu cầu lựa chọn 
 - (1: Nhập máy tính văn phòng; 2: Máy tính giải trí; 3: Máy chủ). 
@@ -27,11 +69,41 @@ Câu 2.	Viết chương trình hiển thị thông báo ra màn hình yêu cầu
 - Tập tin lưu này có cấu trúc là dòng đầu tiên là các thuộc tính và dòng thứ 2 trở đi là thông tin cụ thể của một Máy tính tương ứng. 
 - Khi người dùng nhập xong thì hỏi nếu đồng ý thì nhập tiếp hoặc không đồng ý thì kết thúc quá trình nhập.
 
+Viết sau Câu 1:
+
+2.1. Các hàm nhập thông tin
+  + nhapThongTinChung()
+  + taoMaMayMoi()
+  + maMayDaTonTai()
+  + nhapMayVanPhong()
+  + nhapMayGiaiTri()
+  + nhapMayChu()
+
+2.2. Các hàm ghi máy ra file:
+  + ghiMayVanPhong()
+  + ghiMayGiaiTri()
+  + ghiMayChu()
+  + ghiTatCaFile()
+
+2.3. Các hàm đọc máy từ file:
+  + docMayVanPhong()
+  + docMayGiaiTri()
+  + docMayChu()
+  + docTatCaFile()
+  + Menu nhập máy tính.
+
 Câu 3.	Viết chương trình hiển thị thông báo ra màn hình yêu cầu nhập 1 thông số của 1 Khách hàng (phải nhập đầy đủ thông tin):
 - Mã khách hàng; Tên Khách hàng; Số điện thoại. 
 - Việc lưu trữ thông tin trên cả bộ nhớ và trong tập tin. 
 - Tập tin lưu này có cấu trúc là dòng đầu tiên là các thuộc tính và dòng thứ 2 trở đi là thông tin cụ thể của một Khách hàng. 
 - Khi người dùng nhập xong thì hỏi nếu đồng ý thì nhập tiếp hoặc không đồng ý thì kết thúc quá trình nhập.
+
+3.1. Viết tiếp:
+  + nhapKhachHang()
+  + maKhachDaTonTai()
+  + ghiFileKhachHang()
+  + docFileKhachHang()
+  + Menu quản lý khách hàng.
 
 Câu 4.	Viết chương trình yêu cầu nhập vào một Đơn bán máy tính gồm có: 
 - Mã Máy tính; Mã Khách hàng; Ngày mua (Ngày tháng năm); Số lượng. 
@@ -39,16 +111,53 @@ Câu 4.	Viết chương trình yêu cầu nhập vào một Đơn bán máy tín
 - Lưu thông tin các Đơn mua máy tính trong bộ nhớ và trong tập tin. 
 - Tập tin lưu này có cấu trúc là dòng đầu tiên là các thuộc tính và dòng thứ 2 trở đi là thông tin cụ thể của một Đơn bán máy tính.
 
+4.1. Viết tiếp:
+  + ngayHopLe()
+  + nhapDonBan()
+  + ghiFileDonBan()
+  + docFileDonBan()
+  + Menu quản lý đơn bán.
+
 Câu 5.	Viết chương trình để tìm kiếm thông tin của Máy tính như sau: 
 - Hiển thị thông báo ra màn hình yêu cầu nhập vào mã Máy tính cần tìm; 
 - Thực hiện tìm kiếm trong thông tin đã lưu trữ; 
 - Hiển thị thông báo là có Máy tính này không, nếu không có thì dừng và thoát chương trình, 
 - nếu có thì hiển thị tình trạng hiện thời của nó đầy đủ được mua do Khách hàng nào và với thông tin khác.
 
+5.1 Viết tiếp:
+  + timMayTheoMa()
+  + timKiemMayTinh()
+Hàm này sẽ tìm máy trong ba danh sách, sau đó kiểm tra các đơn bán có mua mã máy đó.
+
 Câu 6.	Viết chương trình lọc kết quả tìm kiếm của câu 5, 
 yêu cầu nhập vào ngày bắt đầu và ngày kết thúc và thực hiện hiển thị đầy đủ các thông tin liên quan và lưu kết quả lại vào trong một tập tin.
 
+6.1. Viết tiếp:
+  + doiNgayRaSo()
+  + nhapNgayChuan()
+  + locKetQuaTheoNgay()
+Hàm ghi kết quả lọc ra file.
+
 Câu 7.	Viết chương trình để thống kê doanh số theo từng khách hàng có mua Máy tính (theo từng loại).
+
+7.1. Viết cuối phần xử lý:
+thongKeDoanhSoKhachHang()
+
+7.2. Sau đó viết:
+  + menuMayTinh()
+  + menuKhachHang()
+  + menuDonBan()
+  + menuTimKiem()
+  + menu()
+  + main() gọi menu()
+
+Luồng chạy tổng quát là:
+main()
+  -> menu()
+  -> menu con
+  -> hàm nhập
+  -> hàm lưu file
+  -> hàm tìm kiếm hoặc thống kê
 */
 
 #include <algorithm>
