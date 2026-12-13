@@ -174,6 +174,36 @@ Câu 4: Ngay, DonBan, danh sách và các hàm/menu đơn bán
 Câu 5: tìm máy và khách hàng, hiển thị thông tin
 Câu 6: đổi ngày, nhập ngày, lọc và ghi kết quả
 Câu 7: thống kê, menu tìm kiếm, menu chính, main
+
+Với các dự án C++ dạng **quản lý dữ liệu bằng menu console**, những hàm dưới đây thường dùng lại được:
+### Hàm nhập và kiểm tra dữ liệu
+- `nhapSoNguyen()` — nhập số nguyên, kiểm tra dữ liệu hợp lệ.
+- `nhapChuoi()` — nhập chuỗi, kiểm tra chuỗi rỗng hoặc ký tự không hợp lệ.
+- `nhapLuaChon()` — nhận và kiểm tra lựa chọn menu.
+- `chuanHoaSo()` và `chuanHoaChuoi()` — chuẩn hóa dữ liệu theo quy ước của chương trình.
+
+Trong code của bạn, các hàm `nhap(...)` đang gộp việc nhập và kiểm tra vào cùng hàm. Có thể tái sử dụng, nhưng quy tắc như “số phải dương” hay “chỉ cho phép một số ký tự” cần chỉnh tùy từng dự án.
+
+### Hàm tiện ích cho menu console
+- `xoaManHinh()`
+- `dungNhapEnter()`
+
+### Hàm hỗ trợ file
+Nếu nhiều dự án cùng dùng **file nhị phân**, có thể dùng lại các hàm tổng quát như:
+- `ghiInt()`, `docInt()`
+- `ghiString()`, `docString()`
+- `ghiHeader()`, `docHeader()`
+- `ghiCount()`, `docCount()`
+
+Cách ghi/đọc từng đối tượng cụ thể vẫn phải viết riêng, vì mỗi dự án có các thuộc tính khác nhau.
+
+### Hàm ngày tháng
+Nếu dự án có lưu ngày, có thể tái sử dụng:
+- `ngayHopLe()`
+- `doiNgayRaSo()`
+- `nhapNgayChuan()`
+
+Các hàm như `taoMaMayMoi()`, `maMayDaTonTai()`, `nhapMayVanPhong()` hay `timMayTheoMa()` **gắn với nghiệp vụ quản lý máy tính**, nên không dùng nguyên trạng cho mọi dự án. Chúng có thể được viết lại theo loại đối tượng của dự án khác.
 */
 
 #include <algorithm>
